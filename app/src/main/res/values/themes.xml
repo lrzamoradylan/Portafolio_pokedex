@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Pokemones" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Estilo para el Splash Screen -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFFFFF</item> <!-- Color de fondo -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item> <!-- Icono del Splash Screen -->
+        <item name="postSplashScreenTheme">@style/Theme.Pokemones</item> <!-- Tu tema principal -->
+    </style>
+</resources>
