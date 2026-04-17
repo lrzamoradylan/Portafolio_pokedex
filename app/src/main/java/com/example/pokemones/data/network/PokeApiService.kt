@@ -1,6 +1,6 @@
 package com.example.pokemones.data.network
 
-import androidx.compose.ui.graphics.Path
+
 import com.example.pokemones.data.model.AbilityDetail
 import com.example.pokemones.data.model.GrowthRateDetail
 import com.example.pokemones.data.model.PokemonDetail

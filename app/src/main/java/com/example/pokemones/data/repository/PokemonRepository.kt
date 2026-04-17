@@ -55,7 +55,7 @@ class PokemonRepository @Inject constructor (
         apiService.getGrowthRateDetail(name)
     }
 
-    //paginación
+
     fun getPokemonPagingData(): Flow<PagingData<Pokemon>> {
         return Pager(
             config = PagingConfig(pageSize = 20, enablePlaceholders = false),

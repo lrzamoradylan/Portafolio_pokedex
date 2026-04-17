@@ -19,7 +19,7 @@ import com.example.pokemones.ui.screens.PokemonListScreen
 import com.example.pokemones.ui.theme.PokemonesTheme
 import com.example.pokemones.ui.viewmodel.PokemonViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import androidx.hilt.navigation.compose.hiltViewModel
+
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

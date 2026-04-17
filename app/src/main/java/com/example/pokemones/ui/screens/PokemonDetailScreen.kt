@@ -6,7 +6,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,6 +26,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 
 @Composable
 fun PokemonDetailScreen(
@@ -37,8 +37,6 @@ fun PokemonDetailScreen(
     LaunchedEffect(pokemonId) {
         viewModel.getPokemonDetail(pokemonId)
     }
-//    val detail = viewModel.selectedPokemonDetail
-//    val species = viewModel.selectedSpecies
     val pokemons by viewModel.pokemonList.collectAsState(initial = emptyList())
     val pokemonName =
         pokemons.find { it.url.contains("/$pokemonId/") }?.name?.replaceFirstChar { it.uppercase() }
@@ -90,7 +88,7 @@ fun PokemonDetailContent(
                 title = { Text(pokemonName) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -134,9 +132,11 @@ fun PokemonDetailContent(
                     val growth = species.growthRate.name.replace("-", " ").uppercase()
                     
                     InfoRow(label = "Categoría", value = category)
+                    InfoRow(label = "Crecimiento", value = growth)
 
                     
                     Spacer(modifier = Modifier.height(16.dp))
+
                     
                     // Descripción
                     val description = species.flavorText.find { it.language.name == "es" }?.text 
@@ -259,7 +259,7 @@ fun LoadingScreen(pokemonName: String, onBack: () -> Unit) {
                 title = { Text(pokemonName) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
                     }
                 }
             )
@@ -309,7 +309,7 @@ fun ErrorScreen(message: String, onBack: () -> Unit) {
                 title = { Text("Error") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
                     }
                 }
             )
